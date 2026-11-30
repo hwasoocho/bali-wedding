@@ -55,6 +55,17 @@
   .q b{font-weight:600;font-size:15px;}
   .q p{font-size:13px;line-height:18px;color:var(--iron-400);margin-top:2px;}
 
+
+  .btns{display:flex;gap:8px;margin-top:14px;}
+  .btn{flex:1;font:inherit;font-size:15px;font-weight:600;border:none;border-radius:6px;padding:12px 10px;cursor:pointer;}
+  .btn.yes{background:var(--primary-500);color:#fff;}
+  .btn.yes:hover{background:#099250;}
+  .btn.talk{background:rgba(255,255,255,.12);color:#fff;}
+  textarea{width:100%;margin-top:12px;font:inherit;font-size:14px;line-height:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:8px;padding:10px 12px;resize:vertical;min-height:64px;}
+  textarea::placeholder{color:var(--iron-400);}
+  textarea:focus{outline:none;border-color:var(--primary-500);}
+  .done{display:none;margin-top:14px;padding:12px;border-radius:8px;background:rgba(22,179,100,.15);color:#d3f8df;font-size:14px;font-weight:600;text-align:center;}
+  .btn:disabled{opacity:.5;cursor:default;}
   footer{margin-top:20px;font-size:12px;line-height:16px;color:var(--iron-400);}
 </style>
 </head>
@@ -96,7 +107,7 @@
   </div>
   <div class="row">
     <div class="date"><b>8/31</b><span>화</span></div>
-    <div class="main"><div class="t">친구들이랑 골프</div><div class="m">뒤풀이</div></div>
+    <div class="main"><div class="t">오전 골프</div><div class="m">친구들 뒤풀이</div></div>
     <span class="pill blue">뒤풀이</span>
   </div>
   <div class="row">
@@ -116,10 +127,30 @@
   <h2>정해줄 것</h2>
   <div class="q"><b>1. 이 일정으로 다녀와도 될까?</b><p>8/27(금) 저녁 출발, 9/2(목) 아침 도착.</p></div>
   <div class="q"><b>2. 줄였으면 하는 날 있으면 말해줘</b><p>아직 초안이라 당신 의견 듣고 맞춰서 정할게.</p></div>
+  <textarea id="memo" placeholder="하고 싶은 말 있으면 여기 적어줘 (안 적어도 돼)"></textarea>
+  <div class="btns">
+    <button class="btn yes" onclick="reply('yes')">다녀와도 돼</button>
+    <button class="btn talk" onclick="reply('talk')">얘기 좀 하자</button>
+  </div>
+  <div class="done" id="done"></div>
 </div>
 
 <footer>2026년 11월 30일 기준. 결혼식 날짜와 숙소는 존이 보낸 안내, 비행기 시간은 대한항공 시간표 기준.</footer>
 
 </div>
+<script>
+function reply(kind){
+  var memo=document.getElementById('memo').value.trim();
+  var head=kind==='yes'?'발리 다녀와도 된대!':'발리 일정, 얘기 좀 하재';
+  var btns=document.querySelectorAll('.btn');
+  btns.forEach(function(b){b.disabled=true;});
+  fetch('https://ntfy.sh/bali-2fdf65aeb40e',{method:'POST',body:memo?head+'\n\n"'+memo+'"':head,headers:{'Title':'발리 일정 답장','Tags':kind==='yes'?'tada':'speech_balloon','Priority':'high'}})
+  .then(function(r){if(!r.ok)throw 0;
+    var d=document.getElementById('done');
+    d.textContent=kind==='yes'?'고마워! 바로 전달됐어':'전달됐어, 이따 얘기하자';
+    d.style.display='block';})
+  .catch(function(){btns.forEach(function(b){b.disabled=false;});alert('전송이 안 됐어, 한 번만 다시 눌러줘');});
+}
+</script>
 </body>
 </html>
