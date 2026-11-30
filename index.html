@@ -48,25 +48,17 @@
 
   .note{margin-top:10px;font-size:13px;line-height:18px;color:var(--iron-500);}
 
-  .ask{margin-top:28px;background:var(--iron-900);color:#fff;border-radius:12px;padding:18px 16px;}
-  .ask h2{color:#fff;margin:0 0 6px;}
-  .q{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);}
-  .q:first-of-type{border-top:none;}
-  .q b{font-weight:600;font-size:15px;}
-  .q p{font-size:13px;line-height:18px;color:var(--iron-400);margin-top:2px;}
-
-
-  .btns{display:flex;gap:8px;margin-top:14px;}
-  .sub{font-size:13px;line-height:18px;color:var(--iron-400);margin-top:2px;}
-  .btn{flex:1;display:block;text-align:center;text-decoration:none;font:inherit;font-size:15px;font-weight:600;border:none;border-radius:6px;padding:12px 10px;cursor:pointer;}
+  .ask{margin-top:28px;background:#fff;border:1.5px solid var(--primary-500);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;}
+  .ask h2{margin:0;font-size:18px;line-height:24px;color:var(--iron-900);}
+  .sub{font-size:14px;line-height:20px;color:var(--iron-900);margin-top:4px;}
+  .btns{position:relative;display:flex;gap:8px;margin-top:16px;min-height:48px;}
+  .btn{flex:1;display:block;text-align:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:6px;padding:14px 10px;transition:transform .25s cubic-bezier(.4,0,.2,1),flex-grow .25s;}
   .btn.yes{background:var(--primary-500);color:#fff;}
   .btn.yes:hover{background:#099250;}
-  .btn.talk{background:rgba(255,255,255,.12);color:#fff;}
-  textarea{width:100%;margin-top:12px;font:inherit;font-size:14px;line-height:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:8px;padding:10px 12px;resize:vertical;min-height:64px;}
-  textarea::placeholder{color:var(--iron-400);}
-  textarea:focus{outline:none;border-color:var(--primary-500);}
-  .done{display:none;margin-top:14px;padding:12px;border-radius:8px;background:rgba(22,179,100,.15);color:#d3f8df;font-size:14px;font-weight:600;text-align:center;}
-  .btn:disabled{opacity:.5;cursor:default;}
+  .btn.talk{background:var(--iron-100);color:var(--iron-900);}
+  .tease{margin-top:10px;font-size:13px;line-height:18px;color:var(--primary-700);font-weight:600;min-height:18px;}
+  .burst{position:fixed;pointer-events:none;font-size:22px;animation:fly 1s ease-out forwards;}
+  @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0;}}
   footer{margin-top:20px;font-size:12px;line-height:16px;color:var(--iron-400);}
 </style>
 </head>
@@ -125,16 +117,48 @@
 <p class="note">결혼식 숙소 2박은 존이 잡아줬어. 결혼식 끝나고 친구들 뒤풀이가 있어서 존이 9/1까지는 있어달래. 뒤풀이 장소는 아직 미정이라 물어볼 거야.</p>
 
 <div class="ask">
-  <h2>이 일정으로 다녀와도 될까?</h2>
+  <h2>이 일정으로 다녀와도 될까? 🙏</h2>
   <p class="sub">줄였으면 하는 날 있으면 편하게 말해줘. 아직 초안이라 맞춰서 정할게.</p>
   <div class="btns">
-    <a class="btn yes" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EB%8B%A4%EB%85%80%EC%99%80%EB%8F%84%20%EB%8F%BC%21">다녀와도 돼</a>
-    <a class="btn talk" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EC%9D%BC%EC%A0%95%20%EC%96%98%EA%B8%B0%20%EC%A2%80%20%ED%95%98%EC%9E%90">얘기 좀 하자</a>
+    <a class="btn yes" id="yes" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EB%8B%A4%EB%85%80%EC%99%80%EB%8F%84%20%EB%8F%BC%21">다녀와도 돼</a>
+    <a class="btn talk" id="talk" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EC%9D%BC%EC%A0%95%20%EC%96%98%EA%B8%B0%20%EC%A2%80%20%ED%95%98%EC%9E%90">얘기 좀 하자</a>
   </div>
+  <div class="tease" id="tease"></div>
 </div>
 
 <footer>2026년 11월 30일 기준. 결혼식 날짜와 숙소는 존이 보낸 안내, 비행기 시간은 대한항공 시간표 기준.</footer>
 
 </div>
+<script>
+var talk=document.getElementById('talk'),yes=document.getElementById('yes'),tease=document.getElementById('tease');
+var lines=['앗, 손이 미끄러졌나? 😅','한 번만 더 생각해줘 🥺','알겠어, 이제 눌러도 돼 🙇'];
+var dodges=0;
+function dodge(e){
+  if(dodges>=3)return;
+  e.preventDefault();
+  var x=(Math.random()<.5?-1:1)*(40+Math.random()*60), y=(Math.random()<.5?-1:1)*(10+Math.random()*24);
+  dodges++;
+  talk.style.transform=dodges<3?'translate('+x+'px,'+y+'px) scale('+(1-dodges*.12)+')':'none';
+  yes.style.flexGrow=String(1+dodges*.6);
+  tease.textContent=lines[dodges-1];
+}
+talk.addEventListener('mouseenter',dodge);
+talk.addEventListener('touchstart',dodge,{passive:false});
+talk.addEventListener('click',function(e){if(dodges<3)dodge(e);});
+yes.addEventListener('click',function(e){
+  e.preventDefault();
+  var r=yes.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top;
+  ['🎉','🌴','⛳','💚','🥂','🏝️','✨','🎉','🌺','💚'].forEach(function(em,i){
+    var b=document.createElement('span');b.className='burst';b.textContent=em;
+    b.style.left=cx+'px';b.style.top=cy+'px';
+    b.style.setProperty('--dx',(Math.cos(i/10*6.28)*120)+'px');
+    b.style.setProperty('--dy',(-60-Math.random()*140)+'px');
+    b.style.setProperty('--r',(Math.random()*90-45)+'deg');
+    document.body.appendChild(b);
+  });
+  tease.textContent='고마워! 사랑해 💚';
+  setTimeout(function(){location.href=yes.href;},900);
+});
+</script>
 </body>
 </html>
