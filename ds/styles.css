@@ -1,0 +1,12 @@
+/* ============================================================
+   Double Eagle (더블이글) Design System — global entry point
+   Consumers link THIS file only. It is an import manifest.
+   Source products: dbegl-app (Flutter) + dbegl-web (Next.js).
+   ============================================================ */
+
+@import './tokens/fonts.css';
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/effects.css';
+@import './tokens/base.css';

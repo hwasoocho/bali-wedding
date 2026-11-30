@@ -1,0 +1,157 @@
+/* ============================================================
+   Double Eagle — Color tokens
+   Source of truth: dbegl-app/lib/theme/theme.dart (AppColors)
+              + dbegl-web/tailwind.config.js
+   An Untitled-UI-derived palette. Primary = golf-green.
+   Neutral ramp is "iron" (a warm-ish zinc). Light mode only.
+   ============================================================ */
+
+:root {
+  /* ---- Neutral · Iron ---- */
+  --iron-25:  #fcfcfc;
+  --iron-50:  #fafafa;
+  --iron-100: #f4f4f5;
+  --iron-200: #e4e4e7;
+  --iron-300: #d1d1d6;
+  --iron-400: #a0a0ab;
+  --iron-500: #70707b;
+  --iron-600: #51525c;
+  --iron-700: #3f3f46;
+  --iron-800: #26272b;
+  --iron-900: #18181b;
+
+  /* ---- Primary · Green (brand) ---- */
+  --primary-25:  #f6fef9;
+  --primary-50:  #edfcf2;
+  --primary-100: #d3f8df;
+  --primary-200: #aaf0c4;
+  --primary-300: #73e2a3;
+  --primary-400: #3ccb7f;
+  --primary-500: #16b364; /* core brand green */
+  --primary-600: #099250;
+  --primary-700: #087443;
+  --primary-800: #095c37;
+  --primary-900: #084c2e;
+
+  /* ---- Blue (joins / info) ---- */
+  --blue-25:  #f5faff;
+  --blue-50:  #eff8ff;
+  --blue-100: #d1e9ff;
+  --blue-200: #b2ddff;
+  --blue-300: #84caff;
+  --blue-400: #53b1fd;
+  --blue-500: #2e90fa;
+  --blue-600: #1570ef;
+  --blue-700: #1753d3;
+  --blue-800: #1849a9;
+  --blue-900: #194185;
+
+  /* ---- Red (destructive / error) ---- */
+  --red-25:  #fffbfa;
+  --red-50:  #fff3f2;
+  --red-100: #ffe4e2;
+  --red-200: #fecaca;
+  --red-300: #fda2a8;
+  --red-400: #f97066;
+  --red-500: #f04438;
+  --red-600: #d92d20;
+  --red-700: #b42318;
+  --red-800: #912018;
+  --red-900: #7a271a;
+
+  /* ---- Rose (calendar / accents) ---- */
+  --rose-25:  #fff5f6;
+  --rose-50:  #fff1f3;
+  --rose-100: #ffe4e8;
+  --rose-200: #fecdd6;
+  --rose-300: #fea3b4;
+  --rose-400: #fd6f8e;
+  --rose-500: #f63d68;
+  --rose-600: #e31b54;
+  --rose-700: #c01048;
+  --rose-800: #a11043;
+  --rose-900: #89123e;
+
+  /* ---- Yellow (live / GOLD / warning) ---- */
+  --yellow-25:  #fefdf0;
+  --yellow-50:  #fefbe8;
+  --yellow-100: #fef7c3;
+  --yellow-200: #feee95;
+  --yellow-300: #fde272;
+  --yellow-400: #fac515;
+  --yellow-500: #eaaa08;
+  --yellow-600: #ca8504;
+  --yellow-700: #a15c07;
+  --yellow-800: #854a0e;
+  --yellow-900: #713b12;
+
+  /* ---- Orange (utility) ---- */
+  --uorange-50:  #fff6ed;
+  --uorange-100: #ffead5;
+  --uorange-200: #fddcab;
+  --uorange-300: #feb273;
+  --uorange-400: #fd853a;
+  --uorange-500: #fb6514;
+  --uorange-600: #ec4a0a;
+  --uorange-700: #c4320a;
+  --uorange-800: #9c2a10;
+  --uorange-900: #7e2410;
+
+  --white: #ffffff;
+  --black: #18181b; /* AppColors.black == iron900, never pure #000 for surfaces */
+
+  /* ============================================================
+     Semantic aliases — prefer these in components.
+     ============================================================ */
+
+  /* Brand */
+  --brand:            var(--primary-500);
+  --brand-hover:      var(--primary-600);
+  --brand-pressed:    var(--primary-700);
+  --brand-subtle-bg:  var(--primary-50);
+  --brand-subtle-fg:  var(--primary-700);
+  --on-brand:         var(--white);
+
+  /* Surfaces */
+  --surface:          var(--white);
+  --surface-sunken:   var(--iron-50);
+  --surface-card:     var(--white);
+  --surface-hover:    var(--iron-50);
+  --surface-active:   var(--iron-100);
+  --scrim:            rgba(24, 24, 27, 0.2); /* modal barrier */
+
+  /* Text */
+  --text-strong:      var(--iron-900);
+  --text-body:        var(--iron-800);
+  --text-muted:       var(--iron-500);
+  --text-subtle:      var(--iron-400);
+  --text-placeholder: var(--iron-400);
+  --text-on-brand:    var(--white);
+  --text-link:        var(--primary-600);
+
+  /* Borders */
+  --border:           var(--iron-200);
+  --border-strong:    var(--iron-300);
+  --border-focus:     var(--primary-500);
+
+  /* Status */
+  --success:          var(--primary-500);
+  --success-bg:       var(--primary-50);
+  --success-fg:       var(--primary-700);
+  --info:             var(--blue-500);
+  --info-bg:          var(--blue-50);
+  --info-fg:          var(--blue-700);
+  --danger:           var(--red-500);
+  --danger-bg:        var(--red-50);
+  --danger-fg:        var(--red-700);
+  --warning:          var(--yellow-500);
+  --warning-bg:       var(--yellow-50);
+  --warning-fg:       var(--yellow-700);
+  --gold:             var(--yellow-500);   /* "골드" membership tag */
+  --live:             var(--primary-500);  /* live-score / 모집중 */
+
+  /* Scorecard (live score table) */
+  --score-header-bg:  var(--primary-700);
+  --score-header-fg:  var(--white);
+  --score-active-bg:  var(--primary-100);
+}

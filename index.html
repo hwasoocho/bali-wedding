@@ -4,62 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>발리 결혼식 일정 (초안)</title>
 <meta property="og:title" content="발리 결혼식 일정 (초안)">
 <meta property="og:description" content="존 결혼식 일정 초안, 한번 봐줘">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="ds/styles.css?v=1796005679">
 <style>
-  :root{
-    --iron-50:#fafafa;--iron-100:#f4f4f5;--iron-200:#e4e4e7;--iron-400:#a0a0ab;--iron-500:#70707b;--iron-600:#51525c;--iron-800:#26272b;--iron-900:#18181b;
-    --primary-50:#edfcf2;--primary-500:#16b364;--primary-700:#087443;
-    --blue-50:#eff8ff;--blue-700:#175cd3;
-    --rose-50:#fff1f3;--rose-700:#c01048;
-    --shadow-xs:0 1px 2px 0 rgba(16,24,40,.05);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;color:var(--iron-800);background:#fff;font-size:15px;line-height:20px;-webkit-font-smoothing:antialiased;}
-  .page{max-width:720px;margin:0 auto;padding:0 16px 40px;}
+  body{background:var(--surface);margin:0;-webkit-tap-highlight-color:transparent;}
+  .page{max-width:720px;margin:0 auto;padding:0 var(--space-4) 40px;}
 
-  header{padding:32px 0 20px;}
-  .eyebrow{font-size:13px;line-height:18px;color:var(--primary-700);font-weight:600;}
-  h1{font-size:24px;line-height:32px;font-weight:700;color:var(--iron-900);margin-top:4px;}
-  header p{margin-top:8px;color:var(--iron-600);}
-  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
-  .pill{display:inline-block;font-size:12px;line-height:16px;font-weight:600;padding:4px 10px;border-radius:9999px;background:var(--iron-100);color:var(--iron-600);}
-  .pill.green{background:var(--primary-50);color:var(--primary-700);}
-  .pill.blue{background:var(--blue-50);color:var(--blue-700);}
-  .pill.rose{background:var(--rose-50);color:var(--rose-700);}
+  header{padding:32px 0 var(--space-5);}
+  .eyebrow{font-size:var(--text-xs);line-height:var(--lh-xs);font-weight:var(--fw-semibold);color:var(--primary-700);}
+  h1{font-size:var(--text-2xl);line-height:var(--lh-2xl);font-weight:var(--fw-bold);color:var(--text-strong);margin:var(--space-1) 0 0;}
+  header p{font-size:var(--text-p);line-height:var(--lh-p);color:var(--text-body);margin:var(--space-2) 0 0;}
+  .badges{display:flex;flex-wrap:wrap;gap:var(--space-1_5);margin-top:var(--space-3_5);}
 
-  h2{font-size:18px;line-height:24px;font-weight:700;color:var(--iron-900);margin:28px 0 10px;}
+  .badge{display:inline-flex;align-items:center;padding:2px 9px;font-size:var(--text-xs);line-height:1.4;font-weight:var(--fw-semibold);border-radius:var(--radius-full);white-space:nowrap;flex:none;}
+  .badge.brand{background:var(--primary-50);color:var(--primary-700);}
+  .badge.gray{background:var(--iron-100);color:var(--iron-600);}
+  .badge.blue{background:var(--blue-50);color:var(--blue-700);}
+  .badge.rose{background:var(--rose-50);color:var(--rose-700);}
 
-  .card{border:1px solid var(--iron-200);border-radius:12px;box-shadow:var(--shadow-xs);overflow:hidden;background:#fff;}
-  .row{display:flex;gap:14px;padding:12px 16px;border-bottom:1px solid var(--iron-100);align-items:flex-start;}
+  h2{font-size:var(--text-lg);line-height:var(--lh-lg);font-weight:var(--fw-bold);color:var(--text-strong);margin:24px 0 var(--space-2_5);}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xs);overflow:hidden;}
+  .row{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--iron-100);}
   .row:last-child{border-bottom:none;}
-  .date{flex:0 0 46px;}
-  .date b{display:block;font-size:16px;line-height:21px;font-weight:700;color:var(--iron-900);}
-  .date span{font-size:12px;line-height:16px;color:var(--iron-500);}
+  .date{flex:0 0 62px;font-size:var(--text-p);line-height:var(--lh-p);font-weight:var(--fw-bold);color:var(--text-strong);}
   .main{flex:1;min-width:0;}
-  .main .t{font-weight:600;color:var(--iron-900);}
-  .main .m{font-size:13px;line-height:18px;color:var(--iron-500);margin-top:2px;}
-  .row .pill{flex:0 0 auto;margin-top:1px;}
-  .row.travel{background:var(--iron-50);}
-  .row.travel .date b,.row.travel .main .t{color:var(--iron-600);}
-  .row.big .main .t{color:var(--primary-700);}
+  .t{font-size:var(--text-p);line-height:var(--lh-p);font-weight:var(--fw-semibold);color:var(--text-strong);}
+  .m{font-size:var(--text-xs);line-height:var(--lh-xs);color:var(--text-muted);margin-top:2px;}
+  .row.travel .date,.row.travel .t{color:var(--iron-500);}
+  .note{font-size:var(--text-xs);line-height:var(--lh-xs);color:var(--text-muted);margin:var(--space-2_5) 0 0;}
 
-  .note{margin-top:10px;font-size:13px;line-height:18px;color:var(--iron-500);}
-
-  .ask{margin-top:28px;background:#fff;border:1.5px solid var(--primary-500);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;}
-  .ask h2{margin:0;font-size:18px;line-height:24px;color:var(--iron-900);}
-  .sub{font-size:14px;line-height:20px;color:var(--iron-900);margin-top:4px;}
-  .btns{position:relative;display:flex;gap:8px;margin-top:16px;min-height:48px;}
-  .btn{flex:1;display:block;text-align:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:6px;padding:14px 10px;transition:transform .25s cubic-bezier(.4,0,.2,1),flex-grow .25s;}
-  .btn.yes{background:var(--primary-500);color:#fff;}
-  .btn.yes:hover{background:#099250;}
-  .btn.talk{background:var(--iron-100);color:var(--iron-900);}
-  .tease{margin-top:10px;font-size:13px;line-height:18px;color:var(--primary-700);font-weight:600;min-height:18px;}
-  .burst{position:fixed;pointer-events:none;font-size:22px;animation:fly 1s ease-out forwards;}
+  /* attention look: white, green border (surfaces.md) */
+  .ask{margin-top:24px;background:var(--surface);border:1px solid var(--primary-500);border-radius:var(--radius-lg);padding:var(--space-4);}
+  .ask .title{font-size:var(--text-base);line-height:var(--lh-base);font-weight:var(--fw-semibold);color:var(--text-strong);}
+  .ask .body{font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-strong);margin-top:var(--space-1);}
+  .btns{display:flex;gap:var(--space-2);margin-top:var(--space-4);}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;height:44px;padding:0 var(--space-3);font-size:var(--text-base);font-weight:var(--fw-semibold);border-radius:var(--radius-md);text-decoration:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 250ms var(--ease-standard),flex-grow 250ms var(--ease-standard),background var(--dur-fast) var(--ease-standard);}
+  .btn.primary{background:var(--brand);color:var(--on-brand);box-shadow:var(--shadow-xs);}
+  .btn.primary:active{background:var(--brand-hover);}
+  .btn.secondary{background:var(--iron-100);color:var(--iron-700);}
+  .tease{min-height:var(--lh-xs);margin-top:var(--space-2_5);font-size:var(--text-xs);line-height:var(--lh-xs);font-weight:var(--fw-semibold);color:var(--primary-700);}
+  .burst{position:fixed;pointer-events:none;font-size:22px;animation:fly 1s var(--ease-standard) forwards;}
   @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0;}}
-  footer{margin-top:20px;font-size:12px;line-height:16px;color:var(--iron-400);}
+
+  footer{margin-top:var(--space-5);font-size:var(--text-xxs);line-height:var(--lh-xxs);color:var(--text-subtle);}
 </style>
 </head>
 <body>
@@ -69,59 +62,59 @@
   <div class="eyebrow">Jonathan &amp; Vanessa 결혼식</div>
   <h1>발리 결혼식 일정 (초안)</h1>
   <p>존이 결혼한대서 혼자 다녀와도 될지 물어보고 싶어. 일정 초안 짜봤는데 한번 봐줄래?</p>
-  <div class="pills">
-    <span class="pill green">8/27(금) ~ 9/2(목)</span>
-    <span class="pill">휴가 4.5일</span>
-    <span class="pill">대한항공 직항</span>
+  <div class="badges">
+    <span class="badge brand">8/27(금) ~ 9/2(목)</span>
+    <span class="badge gray">휴가 4.5일</span>
+    <span class="badge gray">대한항공 직항</span>
   </div>
 </header>
 
 <h2>날짜별</h2>
 <div class="card">
   <div class="row travel">
-    <div class="date"><b>8/27</b><span>금</span></div>
-    <div class="main"><div class="t">오후 반차, 발리로 출발</div><div class="m">인천 18:00 출발, 발리 밤 11:50 도착</div></div>
-    <span class="pill">이동</span>
+    <div class="date">8/27(금)</div>
+    <div class="main"><div class="t">오후 반차, 발리로 출발</div><div class="m">인천 18:00 출발, 발리 23:50 도착</div></div>
+    <span class="badge gray">이동</span>
   </div>
-  <div class="row big">
-    <div class="date"><b>8/28</b><span>토</span></div>
+  <div class="row">
+    <div class="date">8/28(토)</div>
     <div class="main"><div class="t">존 결혼식</div><div class="m">울루와뚜 Khayangan Estate, 시간은 청첩장 오면 나와</div></div>
-    <span class="pill rose">결혼식</span>
+    <span class="badge rose">결혼식</span>
   </div>
   <div class="row">
-    <div class="date"><b>8/29</b><span>일</span></div>
+    <div class="date">8/29(일)</div>
     <div class="main"><div class="t">북쪽 산 골프 리조트로 이동</div><div class="m">결혼식 숙소 체크아웃</div></div>
-    <span class="pill green">골프</span>
+    <span class="badge brand">골프</span>
   </div>
   <div class="row">
-    <div class="date"><b>8/30</b><span>월</span></div>
+    <div class="date">8/30(월)</div>
     <div class="main"><div class="t">오전 골프, 남쪽 복귀</div><div class="m">저녁부터 친구들 뒤풀이</div></div>
-    <span class="pill blue">뒤풀이</span>
+    <span class="badge blue">뒤풀이</span>
   </div>
   <div class="row">
-    <div class="date"><b>8/31</b><span>화</span></div>
+    <div class="date">8/31(화)</div>
     <div class="main"><div class="t">오전 골프</div><div class="m">친구들 뒤풀이</div></div>
-    <span class="pill blue">뒤풀이</span>
+    <span class="badge blue">뒤풀이</span>
   </div>
   <div class="row">
-    <div class="date"><b>9/1</b><span>수</span></div>
-    <div class="main"><div class="t">오전 골프, 밤에 출발</div><div class="m">발리 밤 11:45 출발</div></div>
-    <span class="pill">이동</span>
+    <div class="date">9/1(수)</div>
+    <div class="main"><div class="t">오전 골프, 밤에 출발</div><div class="m">발리 23:45 출발</div></div>
+    <span class="badge gray">이동</span>
   </div>
   <div class="row travel">
-    <div class="date"><b>9/2</b><span>목</span></div>
+    <div class="date">9/2(목)</div>
     <div class="main"><div class="t">인천 도착, 집에서 쉬기</div><div class="m">아침 7:55 도착</div></div>
-    <span class="pill">휴가</span>
+    <span class="badge gray">휴가</span>
   </div>
 </div>
 <p class="note">결혼식 숙소 2박은 존이 잡아줬어. 결혼식 끝나고 친구들 뒤풀이가 있어서 존이 9/1까지는 있어달래. 뒤풀이 장소는 아직 미정이라 물어볼 거야.</p>
 
 <div class="ask">
-  <h2>이 일정으로 다녀와도 될까? 🙏</h2>
-  <p class="sub">줄였으면 하는 날 있으면 편하게 말해줘. 아직 초안이라 맞춰서 정할게.</p>
+  <div class="title">이 일정으로 다녀와도 될까? 🙏</div>
+  <div class="body">줄였으면 하는 날 있으면 편하게 말해줘. 아직 초안이라 맞춰서 정할게.</div>
   <div class="btns">
-    <a class="btn yes" id="yes" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EB%8B%A4%EB%85%80%EC%99%80%EB%8F%84%20%EB%8F%BC%21">다녀와도 돼</a>
-    <a class="btn talk" id="talk" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EC%9D%BC%EC%A0%95%20%EC%96%98%EA%B8%B0%20%EC%A2%80%20%ED%95%98%EC%9E%90">얘기 좀 하자</a>
+    <a class="btn primary" id="yes" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EB%8B%A4%EB%85%80%EC%99%80%EB%8F%84%20%EB%8F%BC%21">다녀와도 돼</a>
+    <a class="btn secondary" id="talk" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EC%9D%BC%EC%A0%95%20%EC%96%98%EA%B8%B0%20%EC%A2%80%20%ED%95%98%EC%9E%90">얘기 좀 하자</a>
   </div>
   <div class="tease" id="tease"></div>
 </div>
@@ -130,17 +123,23 @@
 
 </div>
 <script>
+// GitHub Pages caches for 10 min; if a newer version is up, reload to it
+var PAGE_VERSION='1796005679';
+fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+  t=t.trim(); if(t&&t!==PAGE_VERSION&&location.search.indexOf('v='+t)<0) location.replace(location.pathname+'?v='+t);
+}).catch(function(){});
 var talk=document.getElementById('talk'),yes=document.getElementById('yes'),tease=document.getElementById('tease');
 var lines=['앗, 손이 미끄러졌나? 😅','한 번만 더 생각해줘 🥺','알겠어, 이제 눌러도 돼 🙇'];
 var dodges=0;
 function dodge(e){
   if(dodges>=3)return;
   e.preventDefault();
-  var x=(Math.random()<.5?-1:1)*(40+Math.random()*60), y=(Math.random()<.5?-1:1)*(10+Math.random()*24);
   dodges++;
+  var x=-(30+Math.random()*50),y=(Math.random()<.5?-1:1)*(8+Math.random()*16);
   talk.style.transform=dodges<3?'translate('+x+'px,'+y+'px) scale('+(1-dodges*.12)+')':'none';
   yes.style.flexGrow=String(1+dodges*.6);
   tease.textContent=lines[dodges-1];
+  if(navigator.vibrate)navigator.vibrate(30);
 }
 talk.addEventListener('mouseenter',dodge);
 talk.addEventListener('touchstart',dodge,{passive:false});

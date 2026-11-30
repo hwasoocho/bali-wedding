@@ -1,0 +1,53 @@
+/* ============================================================
+   Double Eagle — Typography tokens
+   Source: dbegl-app AppTexts + dbegl-web tailwind fontSize overrides.
+   Sizes follow Apple HIG line-height ratios so app & web feel identical.
+   Body face: Pretendard. Display/brand face: Do Hyeon.
+   ============================================================ */
+
+:root {
+  /* ---- Families ---- */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Malgun Gothic', sans-serif;
+  --font-display: 'Do Hyeon', 'Pretendard Variable', sans-serif; /* 더블이글 wordmark */
+
+  /* ---- Weights (Pretendard) ---- */
+  --fw-light:    300; /* @kind other */
+  --fw-regular:  400; /* @kind other */
+  --fw-medium:   500; /* @kind other */
+  --fw-semibold: 600; /* @kind other */
+  --fw-bold:     700; /* @kind other */
+
+  /* ---- Type scale (size / line-height) ---- */
+  --text-xxs:   12px;  --lh-xxs:   16px; /* caption2  */
+  --text-xs:    13px;  --lh-xs:    18px; /* caption1  */
+  --text-sm:    14px;  --lh-sm:    20px; /* footnote  */
+  --text-p:     15px;  --lh-p:     20px; /* subheadline — default body */
+  --text-base:  16px;  --lh-base:  21px; /* callout   */
+  --text-lg:    18px;  --lh-lg:    24px; /* title 3   */
+  --text-xl:    20px;  --lh-xl:    26px; /* title 2   */
+  --text-2xl:   24px;  --lh-2xl:   32px; /* headline  */
+  --text-3xl:   30px;  --lh-3xl:   36px; /* display sm */
+  --text-4xl:   36px;  --lh-4xl:   40px; /* display md */
+  --text-5xl:   48px;
+  --lh-5xl:   1.05; /* @kind other */
+  --text-6xl:   60px;
+  --lh-6xl:   1.05; /* @kind other */
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+}
+
+/* Convenience helpers (optional — tokens are the contract) */
+.de-display {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-strong);
+}
+.de-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-p);
+  line-height: var(--lh-p);
+  color: var(--text-body);
+}

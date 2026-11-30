@@ -1,0 +1,38 @@
+/* ============================================================
+   Double Eagle — Radii & elevation tokens
+   Shadows ported verbatim from dbegl-app AppShadows (rgba(16,24,40,...)).
+   Radii from shadcn (--radius: 0.5rem) + app conventions.
+   ============================================================ */
+
+:root {
+  /* ---- Radius ---- */
+  --radius-xs:   4px;
+  --radius-sm:   6px;   /* buttons (rounded-md) */
+  --radius-md:   8px;   /* inputs, cards (--radius) */
+  --radius-lg:   12px;  /* large cards */
+  --radius-xl:   16px;  /* media, hero cards */
+  --radius-2xl:  20px;  /* bottom-sheet top corners */
+  --radius-full: 9999px;/* pills, chips, badges, avatars */
+
+  /* ---- Elevation (Untitled-UI shadow ramp, neutral 16/24/40) ---- */
+  --shadow-xs: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(16, 24, 40, 0.10),
+               0 1px 2px 0 rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.10),
+               0 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 12px 16px -4px rgba(16, 24, 40, 0.08),
+               0 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-xl: 0 20px 24px -4px rgba(16, 24, 40, 0.08),
+               0 8px 8px -4px rgba(16, 24, 40, 0.03);
+
+  /* Floating action pill (e.g. "캘린더 보기", "조인 모집") */
+  --shadow-fab: 0 8px 24px -4px rgba(9, 146, 80, 0.35),
+                0 2px 6px -2px rgba(16, 24, 40, 0.12);
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  --ease-out:      cubic-bezier(0, 0, 0.2, 1); /* @kind other */
+  --dur-fast:   150ms; /* @kind other */
+  --dur-normal: 200ms; /* @kind other */
+  --dur-slow:   300ms; /* @kind other */
+}

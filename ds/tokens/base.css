@@ -1,0 +1,33 @@
+/* ============================================================
+   Double Eagle — base element defaults
+   Light, minimal reset that applies the brand body face.
+   ============================================================ */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-sans);
+  color: var(--text-strong);
+  color-scheme: only light;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-p);
+  line-height: var(--lh-p);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+button { font-family: inherit; }
+
+/* Brand wordmark helper — use for "더블이글" only */
+.dohyun, .dbegl-font {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+}
