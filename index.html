@@ -57,7 +57,8 @@
 
 
   .btns{display:flex;gap:8px;margin-top:14px;}
-  .btn{flex:1;font:inherit;font-size:15px;font-weight:600;border:none;border-radius:6px;padding:12px 10px;cursor:pointer;}
+  .sub{font-size:13px;line-height:18px;color:var(--iron-400);margin-top:2px;}
+  .btn{display:block;text-align:center;text-decoration:none;margin-top:14px;font:inherit;font-size:15px;font-weight:600;border:none;border-radius:6px;padding:12px 10px;cursor:pointer;}
   .btn.yes{background:var(--primary-500);color:#fff;}
   .btn.yes:hover{background:#099250;}
   .btn.talk{background:rgba(255,255,255,.12);color:#fff;}
@@ -124,33 +125,13 @@
 <p class="note">결혼식 숙소 2박은 존이 잡아줬어. 결혼식 끝나고 친구들 뒤풀이가 있어서 존이 9/1까지는 있어달래. 뒤풀이 장소는 아직 미정이라 물어볼 거야.</p>
 
 <div class="ask">
-  <h2>정해줄 것</h2>
-  <div class="q"><b>1. 이 일정으로 다녀와도 될까?</b><p>8/27(금) 저녁 출발, 9/2(목) 아침 도착.</p></div>
-  <div class="q"><b>2. 줄였으면 하는 날 있으면 말해줘</b><p>아직 초안이라 당신 의견 듣고 맞춰서 정할게.</p></div>
-  <textarea id="memo" placeholder="하고 싶은 말 있으면 여기 적어줘 (안 적어도 돼)"></textarea>
-  <div class="btns">
-    <button class="btn yes" onclick="reply('yes')">다녀와도 돼</button>
-    <button class="btn talk" onclick="reply('talk')">얘기 좀 하자</button>
-  </div>
-  <div class="done" id="done"></div>
+  <h2>이 일정으로 다녀와도 될까?</h2>
+  <p class="sub">줄였으면 하는 날 있으면 편하게 말해줘. 아직 초안이라 맞춰서 정할게.</p>
+  <a class="btn yes" href="https://t.me/hscho817?text=%EB%B0%9C%EB%A6%AC%20%EB%8B%A4%EB%85%80%EC%99%80%EB%8F%84%20%EB%8F%BC%21">다녀와도 돼</a>
 </div>
 
 <footer>2026년 11월 30일 기준. 결혼식 날짜와 숙소는 존이 보낸 안내, 비행기 시간은 대한항공 시간표 기준.</footer>
 
 </div>
-<script>
-function reply(kind){
-  var memo=document.getElementById('memo').value.trim();
-  var head=kind==='yes'?'발리 다녀와도 된대!':'발리 일정, 얘기 좀 하재';
-  var btns=document.querySelectorAll('.btn');
-  btns.forEach(function(b){b.disabled=true;});
-  fetch('https://ntfy.sh/bali-2fdf65aeb40e',{method:'POST',body:memo?head+'\n\n"'+memo+'"':head,headers:{'Title':'발리 일정 답장','Tags':kind==='yes'?'tada':'speech_balloon','Priority':'high'}})
-  .then(function(r){if(!r.ok)throw 0;
-    var d=document.getElementById('done');
-    d.textContent=kind==='yes'?'고마워! 바로 전달됐어':'전달됐어, 이따 얘기하자';
-    d.style.display='block';})
-  .catch(function(){btns.forEach(function(b){b.disabled=false;});alert('전송이 안 됐어, 한 번만 다시 눌러줘');});
-}
-</script>
 </body>
 </html>
